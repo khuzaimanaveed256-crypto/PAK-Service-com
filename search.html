@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Elite Professionals | PakService</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <style>
+        :root { --primary: #0F172A; --accent: #22C55E; --background: #F8FAFC; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--background); color: #111827; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+        .shadow-premium { box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.08); }
+        .hover-lift { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.12); }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .filter-chip { transition: all 0.3s ease; border: 1px solid #E2E8F0; }
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#0F172A', secondary: '#111827', accent: '#22C55E', background: '#F8FAFC' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background">
+
+    <!-- Header (Matching Index) -->
+    <header class="fixed top-0 w-full z-50 glass border-b border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">P</div>
+                <span class="font-black text-2xl tracking-tighter text-primary">PakService</span>
+            </a>
+            <div class="flex-1 max-w-2xl mx-12 hidden md:block">
+                <div class="bg-slate-100 rounded-full px-6 py-2.5 flex items-center gap-4 border border-transparent focus-within:border-accent focus-within:bg-white transition-all">
+                    <span class="material-symbols-outlined text-slate-400">search</span>
+                    <input type="text" placeholder="Electrician in Karachi" class="bg-transparent border-none outline-none w-full text-primary font-bold text-sm" value="Electrician in Karachi" />
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold text-xs">UP</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 min-h-screen">
+        <div class="max-w-7xl mx-auto px-6 py-10">
+            
+            <!-- Context & Filters Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400">
+                        <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        <span class="text-primary">Search Results</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black text-primary tracking-tight">Elite Electricians <br/><span class="text-slate-400">in Karachi</span></h1>
+                    <p class="text-slate-500 font-medium">84 top-rated professionals verified and ready.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="bg-primary text-white px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-widest flex items-center gap-2 hover:bg-slate-800 transition-all shadow-xl">
+                        <span class="material-symbols-outlined text-[18px]">map</span> View Map
+                    </button>
+                    <button class="bg-white border border-slate-200 text-primary px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-widest flex items-center gap-2 hover:bg-slate-50 transition-all">
+                        <span class="material-symbols-outlined text-[18px]">tune</span> Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Filter Bar -->
+            <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-8 mb-10 border-b border-slate-100">
+                <button class="filter-chip active px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap">All Pros</button>
+                <button class="filter-chip bg-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap text-slate-500 hover:border-primary transition-all">Verified Elite</button>
+                <button class="filter-chip bg-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap text-slate-500 hover:border-primary transition-all">Under Rs. 2000</button>
+                <button class="filter-chip bg-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap text-slate-500 hover:border-primary transition-all">Nearby (Clifton)</button>
+                <button class="filter-chip bg-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap text-slate-500 hover:border-primary transition-all">Available Today</button>
+                <button class="filter-chip bg-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap text-slate-500 hover:border-primary transition-all">5 Star Only</button>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20">
+                
+                <!-- Worker Card 1 -->
+                <div class="bg-white rounded-[40px] p-6 shadow-premium group hover-lift border border-slate-100 flex flex-col">
+                    <div class="relative w-full h-56 rounded-[32px] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1540560485458-347454028c11?w=600&h=800&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Zia Ul Rehman" />
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-lg border border-white/50">
+                            <span class="material-symbols-outlined text-accent text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-primary">Elite</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 space-y-3 mb-8 px-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary leading-tight">Zia Ul Rehman</h3>
+                                <p class="text-accent font-black uppercase tracking-[0.2em] text-[10px] mt-1">Master Electrician</p>
+                            </div>
+                            <div class="bg-primary text-white px-3 py-1 rounded-xl flex items-center gap-1 shadow-md">
+                                <span class="material-symbols-outlined text-accent text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-xs font-black tracking-widest">4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 font-medium text-sm line-clamp-2">Specialist in smart home integration and complex industrial wiring solutions.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="bg-slate-50 text-slate-500 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-100 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span> Clifton
+                            </span>
+                            <span class="bg-slate-50 text-slate-500 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-100 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">payments</span> Rs. 1,500/hr
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 px-2">
+                        <a href="profile.html" class="flex-1 bg-primary text-white py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] text-center hover:bg-slate-800 transition-all shadow-xl shadow-primary/20 cursor-pointer">Profile</a>
+                        <a href="https://wa.me/923001234567" target="_blank" class="bg-[#25D366] text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl shadow-green-500/20 cursor-pointer">
+                            <span class="material-symbols-outlined font-black text-2xl">chat</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Worker Card 2 -->
+                <div class="bg-white rounded-[40px] p-6 shadow-premium group hover-lift border border-slate-100 flex flex-col">
+                    <div class="relative w-full h-56 rounded-[32px] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=600&h=800&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Aslam Pervez" />
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-lg border border-white/50">
+                            <span class="material-symbols-outlined text-accent text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-primary">Elite</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 space-y-3 mb-8 px-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary leading-tight">Aslam Pervez</h3>
+                                <p class="text-accent font-black uppercase tracking-[0.2em] text-[10px] mt-1">Master Electrician</p>
+                            </div>
+                            <div class="bg-primary text-white px-3 py-1 rounded-xl flex items-center gap-1 shadow-md">
+                                <span class="material-symbols-outlined text-accent text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-xs font-black tracking-widest">4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 font-medium text-sm line-clamp-2">Reliable emergency repair services with 12+ years of local experience.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="bg-slate-50 text-slate-500 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-100 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span> DHA Phase 6
+                            </span>
+                            <span class="bg-slate-50 text-slate-500 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-100 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">payments</span> Rs. 2,000/hr
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 px-2">
+                        <a href="profile.html" class="flex-1 bg-primary text-white py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] text-center hover:bg-slate-800 transition-all shadow-xl shadow-primary/20 cursor-pointer">Profile</a>
+                        <a href="https://wa.me/923001234567" target="_blank" class="bg-[#25D366] text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl shadow-green-500/20 cursor-pointer">
+                            <span class="material-symbols-outlined font-black text-2xl">chat</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Worker Card 3 -->
+                <div class="bg-white rounded-[40px] p-6 shadow-premium group hover-lift border border-slate-100 flex flex-col">
+                    <div class="relative w-full h-56 rounded-[32px] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Hamza Al-Saeed" />
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-lg border border-white/50">
+                            <span class="material-symbols-outlined text-accent text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-primary">Elite</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 space-y-3 mb-8 px-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary leading-tight">Hamza Al-Saeed</h3>
+                                <p class="text-accent font-black uppercase tracking-[0.2em] text-[10px] mt-1">Master Electrician</p>
+                            </div>
+                            <div class="bg-primary text-white px-3 py-1 rounded-xl flex items-center gap-1 shadow-md">
+                                <span class="material-symbols-outlined text-accent text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-xs font-black tracking-widest">5.0</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 font-medium text-sm line-clamp-2">Premium commercial installations and expert consulting for modern facilities.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="bg-slate-50 text-slate-500 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-100 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span> Gulshan
+                            </span>
+                            <span class="bg-slate-50 text-slate-500 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-100 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">payments</span> Rs. 3,500/hr
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 px-2">
+                        <a href="profile.html" class="flex-1 bg-primary text-white py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] text-center hover:bg-slate-800 transition-all shadow-xl shadow-primary/20 cursor-pointer">Profile</a>
+                        <a href="https://wa.me/923001234567" target="_blank" class="bg-[#25D366] text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl shadow-green-500/20 cursor-pointer">
+                            <span class="material-symbols-outlined font-black text-2xl">chat</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- More cards can be duplicated here... -->
+            </div>
+            
+            <!-- Load More & Pagination -->
+            <div class="flex flex-col items-center justify-center gap-8 py-20">
+                <button class="bg-white border-2 border-slate-100 text-primary px-12 py-5 rounded-[24px] font-black uppercase tracking-widest text-xs hover:bg-primary hover:text-white transition-all shadow-xl active:scale-95">
+                    Load More Professionals
+                </button>
+                <div class="flex items-center gap-4">
+                    <button class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-primary font-bold text-xs">1</button>
+                    <button class="w-10 h-10 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center text-slate-400 font-bold text-xs">2</button>
+                    <button class="w-10 h-10 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center text-slate-400 font-bold text-xs">3</button>
+                    <span class="text-slate-300">...</span>
+                    <button class="w-10 h-10 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center text-slate-400 font-bold text-xs">12</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Same as Index) -->
+    <footer class="bg-primary pt-32 pb-16 text-white border-t border-white/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <a href="#" class="flex items-center justify-center gap-3 mb-12">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary font-black text-2xl shadow-lg">P</div>
+                <span class="font-black text-3xl tracking-tighter">PakService</span>
+            </a>
+            <div class="flex flex-wrap justify-center gap-12 mb-20 text-slate-400 font-bold text-sm uppercase tracking-widest">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+                <a href="#" class="hover:text-white transition-colors">Support</a>
+                <a href="#" class="hover:text-white transition-colors">Careers</a>
+            </div>
+            <p class="text-slate-500 font-bold text-xs uppercase tracking-widest">&copy; 2026 PakService. Managed by Elite Tech Solutions.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

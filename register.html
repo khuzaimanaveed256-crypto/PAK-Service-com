@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join the Elite | PakService Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <style>
+        :root { --primary: #0F172A; --accent: #22C55E; --background: #F8FAFC; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--background); color: #111827; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.5); }
+        .glass-dark { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.1); }
+        
+        .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1); }
+        .hover-lift { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.1); }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#0F172A', secondary: '#111827', accent: '#22C55E', background: '#F8FAFC' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex items-stretch overflow-hidden">
+
+    <!-- Left Side: Brand Experience (High-Impact) -->
+    <div class="hidden lg:flex w-1/2 bg-primary relative items-center justify-center p-20 overflow-hidden">
+        <!-- Luxury Glows -->
+        <div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-accent/20 blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[100px]"></div>
+        
+        <div class="relative z-10 space-y-12 max-w-lg">
+            <a href="index.html" class="inline-flex items-center gap-3">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary font-black text-2xl shadow-xl">P</div>
+                <span class="font-black text-3xl tracking-tighter text-white">PakService</span>
+            </a>
+            <h1 class="text-6xl font-black text-white leading-[1.1] tracking-tight">Join the Elite <br/><span class="text-accent">Marketplace</span></h1>
+            <p class="text-xl text-slate-400 font-medium leading-relaxed">Experience a new standard of local services in Pakistan. Connect with vetted professionals or build your elite career today.</p>
+            
+            <div class="space-y-6 pt-10">
+                <div class="flex items-center gap-6 glass-dark p-6 rounded-[32px] border border-white/10 hover-lift">
+                    <div class="w-14 h-14 bg-accent/20 rounded-2xl flex items-center justify-center text-accent">
+                        <span class="material-symbols-outlined font-black">verified</span>
+                    </div>
+                    <div>
+                        <p class="font-black text-white text-lg">Vetted Network</p>
+                        <p class="text-sm text-slate-400">Only the top 1% professionals.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6 glass-dark p-6 rounded-[32px] border border-white/10 hover-lift" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center text-blue-400">
+                        <span class="material-symbols-outlined font-black">payments</span>
+                    </div>
+                    <div>
+                        <p class="font-black text-white text-lg">Secure Payments</p>
+                        <p class="text-sm text-slate-400">Release funds when satisfied.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Registration Form (Minimalist) -->
+    <div class="flex-1 bg-white flex flex-col p-8 md:p-20 overflow-y-auto">
+        <div class="lg:hidden mb-12 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">P</div>
+                <span class="font-black text-2xl tracking-tighter text-primary">PakService</span>
+            </a>
+            <a href="index.html" class="text-slate-400"><span class="material-symbols-outlined">close</span></a>
+        </div>
+
+        <div class="max-w-md mx-auto w-full space-y-12">
+            <div>
+                <h2 class="text-4xl font-black text-primary mb-4 tracking-tight">Create Account</h2>
+                <p class="text-slate-500 font-medium">Already have an account? <a href="#" class="text-accent font-black hover:underline transition-all">Sign In</a></p>
+            </div>
+
+            <!-- Role Selection Toggle -->
+            <div class="bg-slate-50 p-2 rounded-2xl flex gap-2 border border-slate-100">
+                <button class="flex-1 bg-white text-primary py-4 rounded-xl font-black uppercase tracking-widest text-[10px] shadow-lg border border-slate-200">I want to Hire</button>
+                <button class="flex-1 text-slate-400 py-4 rounded-xl font-black uppercase tracking-widest text-[10px] hover:text-primary transition-colors">I want to Work</button>
+            </div>
+
+            <form class="space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-slate-400">First Name</label>
+                        <input type="text" class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 outline-none transition-all form-input font-bold" placeholder="Ali" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-slate-400">Last Name</label>
+                        <input type="text" class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 outline-none transition-all form-input font-bold" placeholder="Khan" />
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-black uppercase tracking-widest text-slate-400">Email Address</label>
+                    <input type="email" class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 outline-none transition-all form-input font-bold" placeholder="ali@example.com" />
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-black uppercase tracking-widest text-slate-400">Password</label>
+                    <input type="password" class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 outline-none transition-all form-input font-bold" placeholder="••••••••" />
+                </div>
+                
+                <div class="flex items-center gap-3 py-2">
+                    <input type="checkbox" class="w-5 h-5 rounded-md border-slate-200 text-accent focus:ring-accent" id="terms" />
+                    <label for="terms" class="text-sm text-slate-500 font-medium leading-none">I agree to the <a href="#" class="text-primary font-bold hover:underline">Terms of Service</a> and <a href="#" class="text-primary font-bold hover:underline">Privacy Policy</a></label>
+                </div>
+
+                <button class="w-full bg-primary text-white py-6 rounded-[24px] font-black uppercase tracking-[0.2em] text-xs hover:bg-slate-800 transition-all shadow-2xl shadow-primary/20 hover:scale-[1.02] active:scale-95">
+                    Create Elite Account
+                </button>
+            </form>
+
+            <div class="relative py-4">
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-100"></div></div>
+                <div class="relative flex justify-center text-xs uppercase tracking-widest font-black text-slate-300"><span class="bg-white px-4">Or continue with</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center gap-3 border-2 border-slate-50 py-4 rounded-2xl hover:bg-slate-50 transition-all font-bold text-sm">
+                    <img src="https://www.google.com/favicon.ico" class="w-5 h-5" /> Google
+                </button>
+                <button class="flex items-center justify-center gap-3 border-2 border-slate-50 py-4 rounded-2xl hover:bg-slate-50 transition-all font-bold text-sm">
+                    <img src="https://www.apple.com/favicon.ico" class="w-5 h-5" /> Apple
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

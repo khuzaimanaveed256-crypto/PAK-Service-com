@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#c8c6c7",
+                      "primary-container": "#0a0a0b",
+                      "on-secondary-container": "#c7aaff",
+                      "on-secondary-fixed-variant": "#5b00c5",
+                      "on-secondary-fixed": "#250059",
+                      "on-error": "#690005",
+                      "surface": "#121415",
+                      "secondary-fixed-dim": "#d3bbff",
+                      "tertiary-fixed": "#e3dfff",
+                      "on-tertiary-fixed": "#100069",
+                      "surface-variant": "#333536",
+                      "outline-variant": "#46464a",
+                      "surface-bright": "#38393a",
+                      "surface-dim": "#121415",
+                      "on-primary-fixed-variant": "#474647",
+                      "tertiary": "#c3c0ff",
+                      "surface-container-low": "#1a1c1d",
+                      "on-primary-container": "#7a797a",
+                      "on-background": "#e2e2e3",
+                      "surface-container-high": "#282a2b",
+                      "on-surface": "#e2e2e3",
+                      "secondary": "#d3bbff",
+                      "secondary-container": "#5d03ca",
+                      "on-tertiary": "#1f00a4",
+                      "on-tertiary-container": "#6d66f5",
+                      "on-primary-fixed": "#1c1b1c",
+                      "surface-container-lowest": "#0c0e0f",
+                      "error-container": "#93000a",
+                      "primary-fixed": "#e5e2e3",
+                      "primary": "#c8c6c7",
+                      "background": "#121415",
+                      "inverse-primary": "#5f5e5f",
+                      "on-surface-variant": "#c7c6ca",
+                      "tertiary-fixed-dim": "#c3c0ff",
+                      "on-tertiary-fixed-variant": "#372abf",
+                      "on-secondary": "#3f008d",
+                      "surface-tint": "#c8c6c7",
+                      "error": "#ffb4ab",
+                      "secondary-fixed": "#ebddff",
+                      "outline": "#919094",
+                      "surface-container-highest": "#333536",
+                      "on-primary": "#313031",
+                      "surface-container": "#1e2021",
+                      "on-error-container": "#ffdad6",
+                      "inverse-surface": "#e2e2e3",
+                      "tertiary-container": "#050037"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "unit": "8px",
+                      "gutter": "24px",
+                      "margin-desktop": "40px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-animated-gradient text-on-surface min-h-screen pb-32">
+<div id="loader"><div class="loader-ring"></div></div>
+<!-- Top App Bar -->
+<header class="bg-surface/80 backdrop-blur-lg border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] docked full-width top-0 flex justify-between items-center px-margin-mobile w-full h-16 z-50 fixed">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<h1 class="font-display-lg-mobile text-headline-md-mobile text-primary tracking-tight">PakServe</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center border border-white/20">
+<span class="material-symbols-outlined text-secondary" data-icon="person">person</span>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile">
+<!-- Search & Filter -->
+<div class="sticky top-16 z-40 py-4 bg-primary-container/95 backdrop-blur-sm -mx-margin-mobile px-margin-mobile">
+<div class="flex gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-white/10 rounded-xl py-3 pl-12 pr-4 text-body-md focus:outline-none focus:ring-1 focus:ring-cyan-400 focus:border-cyan-400" placeholder="Search for services..." type="text"/>
+</div>
+<button class="glass-card w-12 h-12 flex items-center justify-center rounded-xl active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Categories -->
+<section class="py-4 overflow-x-auto no-scrollbar -mx-margin-mobile px-margin-mobile flex gap-3">
+<div class="bg-secondary-container/30 border border-secondary/30 text-secondary px-6 py-2 rounded-full whitespace-nowrap font-label-md-mobile">All Services</div>
+<div class="glass-card text-on-surface-variant px-6 py-2 rounded-full whitespace-nowrap font-label-md-mobile">Electrical</div>
+<div class="glass-card text-on-surface-variant px-6 py-2 rounded-full whitespace-nowrap font-label-md-mobile">Plumbing</div>
+<div class="glass-card text-on-surface-variant px-6 py-2 rounded-full whitespace-nowrap font-label-md-mobile">Cooling</div>
+<div class="glass-card text-on-surface-variant px-6 py-2 rounded-full whitespace-nowrap font-label-md-mobile">Cleaning</div>
+<div class="glass-card text-on-surface-variant px-6 py-2 rounded-full whitespace-nowrap font-label-md-mobile">Appliance</div>
+</section>
+<!-- Service Grid -->
+<section class="mt-4 grid grid-cols-1 gap-6 gsap-stagger-container">
+<!-- Service Card 1 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-cyan-950/20 border border-cyan-500/30 neon-glow">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="electric_bolt">electric_bolt</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-cyan">Electrician</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Certified Power Experts</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Expert wiring, circuit repairs, and lighting installations by certified electrical engineers.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $29</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-purple-950/20 border border-purple-500/30 neon-glow">
+<span class="material-symbols-outlined text-purple-400" data-icon="plumbing">plumbing</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-purple">Plumber</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Leak &amp; Pipe Masters</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Fixing leaks, installing fixtures, and unclogging drains with high-precision equipment.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $25</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-cyan-950/20 border border-cyan-500/30 neon-glow">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="ac_unit">ac_unit</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-cyan">AC Repair</h3>
+<p class="text-on-surface-variant text-label-md-mobile">HVAC Optimization</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Comprehensive AC servicing, gas refilling, and component replacement for maximum cooling.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $45</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 4 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-purple-950/20 border border-purple-500/30 neon-glow">
+<span class="material-symbols-outlined text-purple-400" data-icon="carpenter">carpenter</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-purple">Carpenter</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Woodwork &amp; Furniture</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Custom furniture repairs, door installations, and bespoke woodwork for your luxury home.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $35</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 5 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-cyan-950/20 border border-cyan-500/30 neon-glow">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="format_paint">format_paint</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-cyan">Painter</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Premium Wall Finish</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Texture painting, weather-shield coating, and interior aesthetics with premium paints.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $99</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 6 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-purple-950/20 border border-purple-500/30 neon-glow">
+<span class="material-symbols-outlined text-purple-400" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-purple">Cleaning</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Deep Hygiene Service</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Deep sofa cleaning, carpet sanitization, and full house decontamination services.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $40</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 7 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-cyan-950/20 border border-cyan-500/30 neon-glow">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="faucet">faucet</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-cyan">Appliance Repair</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Fix Modern Tech</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Microwave, washing machine, and refrigerator repairs using genuine OEM parts.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $30</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 8 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-purple-950/20 border border-purple-500/30 neon-glow">
+<span class="material-symbols-outlined text-purple-400" data-icon="videocam">videocam</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-purple">CCTV</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Smart Security Systems</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Professional security camera installation and surveillance networking for home safety.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $55</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 9 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-cyan-950/20 border border-cyan-500/30 neon-glow">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="settings_input_component">settings_input_component</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-cyan">Generator Repair</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Backup Power Fix</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Regular maintenance and emergency repairs for residential and commercial generators.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $60</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+<!-- Service Card 10 -->
+<div class="premium-glass rounded-2xl p-6 flex flex-col gap-4 group tilt-card gsap-stagger-item relative overflow-hidden">
+<div class="absolute inset-0 tilt-glow bg-cyan-500/10 pointer-events-none opacity-0 blur-xl rounded-2xl" style="transform: translate(-50%, -50%);"></div>
+<div class="flex items-center gap-4 tilt-content">
+<div class="w-14 h-14 rounded-xl flex items-center justify-center bg-purple-950/20 border border-purple-500/30 neon-glow">
+<span class="material-symbols-outlined text-purple-400" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h3 class="font-headline-md-mobile text-on-surface font-bold text-gradient-purple">Water Tank Cleaning</h3>
+<p class="text-on-surface-variant text-label-md-mobile">Healthy Water Supply</p>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md tilt-content">Scientific 6-step tank cleaning process ensuring chemical-free, pure water storage.</p>
+<div class="flex items-center justify-between mt-2 tilt-content">
+<span class="text-[#00E5FF] font-bold">Starting from $40</span>
+<a href="profile.html" class="bg-[#00E5FF] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-label-md-mobile font-bold hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95">View Pros</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="bg-surface-container-lowest/60 backdrop-blur-2xl border border-white/10 shadow-[0_0_50px_rgba(199,170,255,0.1)] fixed bottom-6 left-5 right-5 z-50 flex justify-around items-center h-20 px-4 rounded-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 transition-all" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md-mobile text-label-md-mobile">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-full px-4 py-1.5 ring-1 ring-primary/30" href="services.html">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-md-mobile text-label-md-mobile">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 transition-all" href="booking.html">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md-mobile text-label-md-mobile">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 transition-all" href="profile.html">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md-mobile text-label-md-mobile">Profile</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body></html>
